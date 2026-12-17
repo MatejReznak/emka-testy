@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPP I – kvíz</title>
+<meta name="claude:search" content="Kvíz na skúšku z trestného práva procesného s otázkami ABCD. Po každej odpovedi ukáže, či je správna, a krátko vysvetlí prečo. Testy po dvoch témach, náhodný mix 20 otázok a opakovanie chybných otázok.">
+<style>
+:root{color-scheme:light;-webkit-text-size-adjust:100%;--navy:#1F3A5F;--bg:#F4F6F9;--card:#fff;--line:#D8DEE6;--txt:#1d2430;--mut:#5B6573;--ok:#1E8E5A;--okbg:#E4F5EC;--bad:#C0392B;--badbg:#FBE7E5;--d1:#2E6DB4;--d2:#D9822B;--d3:#B0304A}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;color:var(--navy);margin:6px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.sec{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(min-width:700px){.q{font-size:20px}.opt{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tile{-webkit-tap-highlight-color:transparent;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}
+.tile:hover{border-color:var(--navy);box-shadow:0 2px 8px rgba(31,58,95,.12)}
+.tile b{display:block;color:var(--navy);font-size:15px}
+.tile span{font-size:13px;color:var(--mut)}
+.tile .best{float:right;font-size:12px;font-weight:700;color:var(--ok)}
+.tile.special{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.special b,.tile.special span{color:#fff}
+.tile.wrong{border-color:var(--bad)}
+.tile.wrong b{color:var(--bad)}
+.tile:disabled{opacity:.45;cursor:default}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{color:#fff}
+.chip[data-d="1"].on{background:var(--d1);border-color:var(--d1)}
+.chip[data-d="2"].on{background:var(--d2);border-color:var(--d2)}
+.chip[data-d="3"].on{background:var(--d3);border-color:var(--d3)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.btn{border:none;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--navy);color:#fff}
+.btn.sec2{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.red{background:var(--bad)}
+.btn.small{padding:7px 12px;font-size:14px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);width:0;transition:.3s}
+.cnt{font-size:14px;color:var(--mut);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#EEF2F7;color:var(--navy)}
+.tag.d1{background:#E8F1FB;color:var(--d1)}.tag.d2{background:#FDF1E4;color:#A85A12}.tag.d3{background:#F8E6EA;color:var(--d3)}
+.q{font-size:18px;font-weight:600;margin:4px 0 14px}
+.opt{-webkit-tap-highlight-color:transparent;min-height:52px;display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;font:inherit;font-size:16px;color:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt .L{flex:0 0 26px;height:26px;border-radius:50%;background:#EEF2F7;color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .L{background:var(--bad);color:#fff}
+.fb{border-radius:10px;padding:12px 14px;margin-top:8px;font-size:15px}
+.fb.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:4px solid var(--bad)}
+.fb b.h{display:block;margin-bottom:4px}
+.fb.ok b.h{color:var(--ok)}.fb.bad b.h{color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.score{text-align:center;padding:10px 0 6px}
+.score .big{font-size:44px;font-weight:800;color:var(--navy)}
+.score .p{font-size:16px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
+.wr{background:#fff;border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:10px;padding:12px;margin-bottom:10px;font-size:15px}
+.wr .qq{font-weight:600;margin:6px 0}
+.wr .y{color:var(--bad)}.wr .c{color:var(--ok);font-weight:600}
+.wr .ex{color:var(--mut);margin-top:6px}
+.legend{font-size:13px;color:var(--mut);margin-top:6px}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="home">
+    <h1>Trestné právo procesné I – kvíz</h1>
+    <div class="sub">160 otázok · 16 tém · po každej odpovedi hneď vidíš, či je správna a prečo</div>
+
+    <div class="sec">Náročnosť (filter)</div>
+    <div class="chips" id="diff">
+      <button class="chip on" data-d="1">Stredná</button>
+      <button class="chip on" data-d="2">Pokročilá</button>
+      <button class="chip on" data-d="3">Náročná</button>
+    </div>
+    <div class="legend">Filter platí pre všetky testy aj pre náhodný mix.</div>
+
+    <div class="sec">Rýchle testy</div>
+    <div class="grid">
+      <button class="tile special" id="rand"><b>🎲 Náhodný mix – 20 otázok</b><span>Zo všetkých 16 tém</span></button>
+      <button class="tile wrong" id="mine"><b>✗ Moje chybné otázky</b><span id="mineCnt"></span></button>
+    </div>
+
+    <div class="sec">Testy po dvoch témach</div>
+    <div class="grid" id="tests"></div>
+
+    <div class="note">Chybné otázky sa ukladajú v tomto prehliadači. Keď otázku neskôr zodpovieš správne, zo zoznamu chýb zmizne. <a href="#" id="reset">Vymazať uložené chyby</a></div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="top">
+      <button class="btn sec2 small" id="quit">← Späť</button>
+      <div class="bar"><i id="barI"></i></div>
+      <div class="cnt" id="cnt"></div>
+    </div>
+    <div class="card">
+      <div class="meta" id="meta"></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div id="fb"></div>
+      <div class="nav"><span class="cnt" id="live"></span><button class="btn hide" id="next">Ďalšia →</button></div>
+    </div>
+  </div>
+
+  <div id="res" class="hide">
+    <h1 id="resTitle"></h1>
+    <div class="score"><div class="big" id="pct"></div><div class="p" id="pts"></div></div>
+    <div class="acts">
+      <button class="btn red" id="againWrong">Opakovať len chybné</button>
+      <button class="btn" id="againAll">Opakovať celý test</button>
+      <button class="btn sec2" id="home2">Domov</button>
+    </div>
+    <div id="wrongList"></div>
+  </div>
+</div>
+
+<script>
+const TOPICS = {"1":"Pojem, pramene, štádiá","2":"Základné zásady","3":"Ne bis in idem a exempcie","4":"Subjekty, súdy, príslušnosť","5":"Prokurátor a policajt","6":"Podozrivý a obvinený","7":"Obhajca","8":"Poškodený a ďalší","9":"Procesné úkony","10":"Rozhodnutia","11":"Zaistenie osôb, zadržanie","12":"Zatknutie, EZR, EVP","13":"Väzba","14":"Zaistenie vecí, prehliadky","15":"ITP a PPČ","16":"Dokazovanie"};
+const Q = [
+{"t":1,"d":1,"q":"Ktorý úkon tvorí predel medzi predsúdnym a súdnym konaním?","o":["Podanie obžaloby","Uznesenie o začatí trestného stíhania","Nariadenie hlavného pojednávania","Vznesenie obvinenia"],"e":"Obžaloba oddeľuje predsúdne konanie (A + B) od súdneho. Uznesenie o začatí TS naopak otvára prípravné konanie a nariadenie HP ukončuje až preskúmanie obžaloby."},
+{"t":1,"d":1,"q":"Čo sa začína začatím trestného stíhania?","o":["Prípravné konanie","Postup pred začatím trestného stíhania","Predbežné prejednanie obžaloby","Hlavné pojednávanie"],"e":"Začatie TS = začatie prípravného konania (vyšetrovanie alebo skrátené vyšetrovanie). Preverovanie pred ním je ešte štádium A."},
+{"t":1,"d":2,"q":"Ktorým úkonom sa musí skončiť štádium preskúmania (predbežného prejednania) obžaloby, aby konanie postúpilo ďalej?","o":["Nariadením hlavného pojednávania","Vyhlásením rozsudku senátom alebo samosudcom","Podaním obžaloby prokurátorom na príslušný súd","Doručením obžaloby obžalovanému a jeho obhajcovi"],"e":"Bez nariadenia HP sa štádium C nemôže skončiť. Podanie obžaloby je úkon, ktorý toto štádium otvára, nie uzatvára."},
+{"t":1,"d":1,"q":"Ktoré štádiá spolu tvoria predsúdne konanie?","o":["Postup pred začatím trestného stíhania a prípravné konanie","Prípravné konanie a preskúmanie obžaloby","Len prípravné konanie","Prípravné konanie, preskúmanie obžaloby a hlavné pojednávanie"],"e":"Predsúdne konanie = A (preverovanie) + B (prípravné konanie). Preskúmanie obžaloby (C) už patrí do súdneho konania."},
+{"t":1,"d":2,"q":"Kedy vzniká trestnoprocesný vzťah?","o":["Začatím alebo priebehom trestného konania, resp. procesným úkonom","Spáchaním trestného činu, bez ohľadu na to, či sa o ňom OČTK dozvedia","Až právoplatnosťou rozsudku, ktorým sa rozhodlo o vine","Výlučne podaním trestného oznámenia poškodeným alebo oznamovateľom"],"e":"Spáchaním TČ vzniká hmotnoprávny (trestnoprávny) vzťah štát – páchateľ. Procesný vzťah vzniká až konaním, resp. procesným úkonom."},
+{"t":1,"d":1,"q":"Kto sú subjektmi trestnoprávneho (hmotnoprávneho) vzťahu?","o":["Štát a páchateľ","Orgán činný v trestnom konaní a obvinený","Súd a obžalovaný","Poškodený a páchateľ"],"e":"Hmotnoprávny vzťah je medzi štátom (právo uložiť trest) a páchateľom (povinnosť strpieť následky). OČTK, súd, obhajca či poškodený sú subjektmi procesného vzťahu."},
+{"t":1,"d":3,"q":"Čo platí o zákone č. 167/2026 Z. z. o medzinárodnej justičnej spolupráci?","o":["Nahradí piatu časť Trestného poriadku a účinnosť nadobudne až 1. 1. 2028","Nahradil piatu časť Trestného poriadku a je účinný už od 1. 1. 2027","Je novelou Trestného zákona, ktorá mení úpravu hmotnoprávnych exempcií","Nahrádza zákon o európskom zatýkacom rozkaze s účinnosťou od roku 2026"],"e":"Podľa prezentácie zákon 167/2026 nahradí piatu časť TP (styk s cudzinou), no účinný bude až od 1. 1. 2028."},
+{"t":1,"d":1,"q":"Čím sa vyznačuje inkvizičný model trestného konania?","o":["Ten istý orgán vyšetruje aj rozhoduje","Obžaloba a súd sú oddelené a súd koná len na návrh","Proti sebe stoja rovnoprávne strany pred nestranným súdom","Súd je viazaný výlučne dôkaznými návrhmi strán"],"e":"Inkvizičný model spája vyšetrovanie a rozhodovanie v jednom orgáne. Oddelenie obžaloby a súdu a rovnosť strán sú znaky akuzačného modelu."},
+{"t":1,"d":3,"q":"Policajt vypočúva obvineného, ktorý odmietne vypovedať. Ktoré tvrdenie je správne?","o":["Trestnoprocesný; obvinený má právo nevypovedať","Ide o trestnoprávny vzťah; odmietnutie výpovede je priťažujúca okolnosť","Ide o trestnoprocesný vzťah; odmietnutie výpovede možno použiť ako dôkaz","Ide o trestnoprávny vzťah, ktorý zahŕňa aj procesné práva obvineného"],"e":"Výsluch je procesný úkon, teda trestnoprocesný vzťah. Odopretie výpovede je právo obvineného a nemožno ho použiť ako dôkaz proti nemu."},
+{"t":1,"d":2,"q":"Ktorý údaj o štádiách je správny?","o":["Súdne konanie zahŕňa aj opravné a vykonávacie konanie","Opravné konanie patrí do predsúdneho konania, lebo ho iniciuje prokurátor","Vykonávacie konanie začína už nariadením hlavného pojednávania","Prípravné konanie končí až vyhlásením rozsudku na hlavnom pojednávaní"],"e":"Súdne konanie = štádiá C až F. Predsúdne konanie končí obžalobou; vykonávacie konanie nasleduje po právoplatnosti rozhodnutia."},
+{"t":2,"d":2,"q":"Ktorá zásada umožňuje prokurátorovi zvážiť účelnosť stíhania a rozhodnúť, že sa nebude pokračovať, hoci sú splnené podmienky?","o":["Zásada oportunity","Zásada oficiality","Obžalovacia zásada","Vyhľadávacia zásada"],"e":"Oportunita (účelnosť) je výnimkou z legality, napr. fakultatívne zastavenie podľa § 215 ods. 2 a 3 alebo zastavenie voči spolupracujúcemu obvinenému."},
+{"t":2,"d":1,"q":"Do ktorej skupiny zásad patrí zásada voľného hodnotenia dôkazov?","o":["Zásady dokazovania","Zásady začatia konania","Zásady spoločné pre celé trestné konanie","Zásady opravného konania"],"e":"Zásady dokazovania: prezumpcia neviny, vyhľadávacia, bezprostrednosti, ústnosti, voľného hodnotenia dôkazov a zistenia skutkového stavu bez dôvodných pochybností."},
+{"t":2,"d":3,"q":"Polícia pozná páchateľa a dôkazy proti nemu sú dostatočné, ale ďalej vedie stíhanie „vo veci“. Je to v poriadku?","o":["Nie – treba vzniesť obvinenie, inak nemôže uplatniť práva obvineného","Áno, kým sa nezabezpečia všetky dôkazy, aby sa nezmarilo vyšetrovanie","Áno, ak s tým prokurátor v rámci dozoru výslovne súhlasí","Áno, lebo podozrivý má aj bez obvinenia všetky práva obvineného"],"e":"KS BA 2To/13/2015: stíhanie vo veci slúži na zistenie páchateľa. Viesť ho proti známemu páchateľovi je neprípustné, lebo osoba nemôže uplatňovať práva obvineného."},
+{"t":2,"d":2,"q":"Kedy MUSÍ byť verejnosť z hlavného pojednávania vylúčená (obligatórne)?","o":["Pri výsluchu agenta a na ochranu utajovaných skutočností","Vždy, keď je to potrebné na ochranu mravnosti","Vždy, keď o to požiada poškodený pre svoj dôležitý záujem","Pri každom ohrození verejného poriadku v pojednávacej miestnosti"],"e":"Mravnosť, verejný poriadok či záujem poškodeného sú fakultatívne dôvody (§ 249 ods. 3). Obligatórne sa verejnosť vylučuje pri výsluchu agenta a ochrane utajovaných skutočností."},
+{"t":2,"d":1,"q":"Kto nesie dôkazné bremeno v súlade s prezumpciou neviny?","o":["Prokurátor","Obžalovaný","Súd","Poškodený"],"e":"Obžalovaný nemusí dokazovať svoju nevinu; vinu musí preukázať prokurátor. Nedokázaná vina = dokázaná nevina."},
+{"t":2,"d":3,"q":"Po vykonaní všetkých dostupných dôkazov pretrvávajú dôvodné pochybnosti o vine. Čo urobí súd?","o":["Rozhodne v prospech obžalovaného – oslobodí ho alebo zvolí priaznivejšiu alternatívu","Vráti vec prokurátorovi na došetrenie a odstránenie pochybností","Odsúdi ho, ak väčšina vykonaných dôkazov svedčí o jeho vine","Preruší konanie, kým sa neobjavia nové dôkazy a pochybnosti nepominú"],"e":"Ak pochybnosti nemožno odstrániť ani doplnením dokazovania, uplatní sa in dubio pro reo. Odsúdiť možno len pri praktickej istote."},
+{"t":2,"d":3,"q":"Čo vyplýva z rozhodnutia NS SR 1 TdoV 16/2011 o práve na obhajobu?","o":["Usvedčenie nemôže stáť výlučne alebo rozhodujúco na výpovedi utajeného svedka","Výpoveď utajeného svedka je v trestnom konaní vždy nepoužiteľná","Všeobecné poučenie o možnosti zúčastniť sa úkonov (§ 213) postačuje","Obhajca sa výsluchu utajeného svedka nesmie zúčastniť v žiadnom štádiu"],"e":"Právo na obhajobu musí byť reálne – všeobecné poučenie nestačí. Utajený svedok nie je zakázaný, ale nemôže byť jediným ani rozhodujúcim dôkazom viny."},
+{"t":2,"d":2,"q":"Čo podľa ÚS (II. ÚS 262/2016) platí, ak je obvinený vo väzbe?","o":["Musia rovnako starostlivo zisťovať okolnosti v jeho prospech aj neprospech","OČTK sa môžu sústrediť len na usvedčujúce dôkazy, aby väzba netrvala dlho","Väzba automaticky predlžuje zákonné lehoty na skončenie vyšetrovania","Zásada rýchlosti sa pri väzobných veciach neuplatňuje, lebo platia lehoty väzby"],"e":"Väzba nesmie oslabiť povinnosť zisťovať aj okolnosti svedčiace v prospech obvineného – súvisí so zásadou rýchlosti a vyhľadávacou zásadou."},
+{"t":2,"d":2,"q":"Čo zakazuje prezumpcia neviny podľa ÚS (581/2013, Pl. ÚS 12/98)?","o":["Vyslovenie viny štátnym orgánom pred právoplatným rozsudkom","Vziať obvineného do väzby skôr, než súd rozhodne o jeho vine","Vzniesť obvinenie bez toho, aby sa obvinený k činu priznal","Informovať verejnosť o tom, že bolo začaté trestné stíhanie"],"e":"Väzba ani obvinenie nie sú vyslovením viny. Prezumpcia chráni pred tým, aby štát označil osobu za vinnú pred právoplatným rozsudkom."},
+{"t":2,"d":1,"q":"Ktorá zásada patrí medzi zásady začatia trestného konania?","o":["Ne bis in idem","Zásada bezprostrednosti","Zásada kontradiktórnosti","Zásada voľného hodnotenia dôkazov"],"e":"Zásady začatia konania: oficiality, legality, ne bis in idem, oportunity a obžalovacia. Bezprostrednosť a voľné hodnotenie sú zásady dokazovania, kontradiktórnosť je spoločná."},
+{"t":3,"d":2,"q":"Na čo rozširuje ne bis in idem § 9 ods. 1 písm. g) TP?","o":["Na predchádzajúce správne (priestupkové) konanie o tom istom skutku a osobe","Na civilné konanie, v ktorom sa rozhodlo o náhrade škody z toho istého skutku","Na disciplinárne konanie zamestnávateľa voči tej istej osobe","Na akékoľvek zahraničné konanie bez ohľadu na to, ako bolo skončené"],"e":"Písm. e) chráni pred druhým trestným konaním, písm. g) aj pred trestným konaním po skončenom správnom konaní – lebo EDĽP chápe NBII širšie."},
+{"t":3,"d":3,"q":"V prvom konaní bol X len podozrivý a vec bola odložená. Bráni ne bis in idem ďalšiemu stíhaniu X?","o":["Nie – NBII vyžaduje totožnosť obvineného a právoplatné meritórne rozhodnutie","Áno, lebo podozrivý má podľa novely rovnaké práva ako obvinený","Áno, ak bolo v prvom konaní vydané akékoľvek uznesenie","Nie, ale len preto, že prvé konanie nebolo správnym konaním"],"e":"Totožnosť osoby sa viaže na obvineného – ak v prvom konaní figuroval len podozrivý, NBII sa neuplatní. Chýba aj res iudicata."},
+{"t":3,"d":2,"q":"Čo znamená podmienka res iudicata pri ne bis in idem?","o":["Rozhodnutie z prvého konania je právoplatné a meritórne","Rozhodnutie z prvého konania bolo aspoň vyhlásené, hoci nenadobudlo právoplatnosť","Akékoľvek právoplatné rozhodnutie vrátane čisto procesného","Rozhodnutie je vykonateľné, aj keď ešte nie je právoplatné"],"e":"Musí ísť o právoplatné rozhodnutie vo veci samej (meritórne). Procesné rozhodnutie ani nevykonateľné vyhlásené rozhodnutie nestačí."},
+{"t":3,"d":2,"q":"Ako možno prelomiť ne bis in idem, ak sú obe totožnosti aj res iudicata splnené?","o":["Mimoriadnym opravným prostriedkom","Odvolaním prokurátora proti prvému rozhodnutiu","Súhlasom obvineného s vedením nového konania","Návrhom poškodeného, ak nebol uspokojený jeho nárok"],"e":"Ak MOP (napr. dovolanie) zruší prvé rozhodnutie, prestane existovať a druhé konanie je prípustné. Odvolanie sa týka neprávoplatných rozhodnutí."},
+{"t":3,"d":3,"q":"Obvinenie: znásilnenie 1. 10. na Trnavskej. Obžaloba: ten istý čin 2. 10. na Bratislavskej. Je zachovaná totožnosť skutku?","o":["Áno – zmena času a miesta totožnosť skutku neporušuje","Nie – zmena dátumu a miesta znamená iný skutok, treba vzniesť nové obvinenie","Nie, porušená je pri zmene miesta, pri zmene času nie","Áno, ale len ak s tým obvinený a jeho obhajca súhlasia"],"e":"Skutok je daný konaním a následkom. Zmena času, miesta či rozsahu škody totožnosť neporušuje."},
+{"t":3,"d":3,"q":"Prípad Karol L. (I. ÚS 417/2018): bloková pokuta za predchádzanie, potom obvinenie zo všeobecného ohrozenia. Prečo ne bis in idem nebolo porušené?","o":["Nešlo o totožný skutok – iné konanie aj iný následok","Bloková pokuta nie je rozhodnutím, preto res iudicata vôbec nevznikla","Priestupkové konanie podľa TP nikdy nebráni následnému trestnému konaniu","Obe konania tvorili časovo a vecne prepojenú jednotu podľa A. a B. v. Nórsko"],"e":"Chýbala totožnosť skutku – iné konanie, iný následok aj objekt. Keď vypadne jedna podmienka, NBII sa neuplatní."},
+{"t":3,"d":2,"q":"Čím sa líši hmotnoprávna exempcia od procesnej?","o":["Hmotnoprávna = čin nie je TČ (trvalo); procesná = dočasne nemožno stíhať","Hmotnoprávna je dočasná počas funkcie, procesná trvá aj po jej skončení","Hmotnoprávnu priznáva NR SR, procesnú ÚS SR na návrh prokurátora","Rozdiel je len v tom, ktorý prokurátor môže vzniesť obvinenie"],"e":"Hmotnoprávna = beztrestnosť (trvalá). Procesná = dočasná prekážka stíhania počas funkcie. Obe vznikajú na základe funkcie."},
+{"t":3,"d":2,"q":"Aké postavenie majú dnes poslanci NR SR?","o":["Hmotnoprávnu za výroky a hlasovanie; procesnú už nemajú","Majú procesnú exempciu do konca mandátu, potom ich možno stíhať","Súhlas NR SR je potrebný na každé začatie trestného stíhania poslanca","Nemajú žiadnu exempciu a ani súhlas NR SR sa už nevyžaduje"],"e":"Procesná imunita poslancov bola zrušená 1. 9. 2012. Ostala hmotnoprávna (výroky, hlasovanie) a súhlas NR SR na vzatie do väzby."},
+{"t":3,"d":3,"q":"Prezident SR spáchal trestný čin pred nástupom do funkcie. Čo platí?","o":["Počas funkcie ho stíhať nemožno, po jej skončení áno","Nemožno ho stíhať nikdy, ani po skončení funkcie","Stíhať ho možno len pre vlastizradu alebo úmyselné porušenie ústavy","Stíhať ho možno kedykoľvek, ak s tým súhlasí NR SR"],"e":"Ide o procesnú (dočasnú) exempciu. Výnimka pre úmyselné porušenie ústavy a vlastizradu sa týka hmotnoprávnej exempcie za TČ počas funkcie."},
+{"t":3,"d":3,"q":"Kto dáva súhlas na vzatie sudcu do väzby a kto voči nemu môže vzniesť obvinenie?","o":["Súhlas ÚS SR; obvinenie len prokurátor Generálnej prokuratúry (§ 207a)","Súhlas Súdnej rady SR; obvinenie môže vzniesť ktorýkoľvek prokurátor","Súhlas NR SR; obvinenie vznáša policajt so súhlasom prokurátora","Súhlas NS SR; obvinenie vznáša prokurátor Úradu špeciálnej prokuratúry"],"e":"Procesná imunita sudcov bola zrušená v 2014. Ostal súhlas ÚS na väzbu a pravidlo, že obvinenie vznáša prokurátor GP. Súdna rada dáva súhlas pri prísediacich."},
+{"t":4,"d":1,"q":"Aký je vzťah pojmov subjekt a strana?","o":["Každá strana je subjektom, ale nie každý subjekt je stranou","Každý subjekt je zároveň stranou trestného konania","Strana je širší pojem ako subjekt, zahŕňa aj svedkov","Pojmy sú totožné, TP ich používa ako synonymá"],"e":"Subjekt je širší pojem (§ 10 ods. 11). Stranou sa subjekt stáva až v konaní pred súdom."},
+{"t":4,"d":1,"q":"Kto z uvedených NIE JE stranou v konaní pred súdom?","o":["Obhajca","Poškodený","Zúčastnená osoba","Prokurátor"],"e":"Stranami sú ten, proti komu sa vedie TK, poškodený, zúčastnená osoba a prokurátor. Obhajca je subjekt, koná v mene obvineného."},
+{"t":4,"d":2,"q":"V akom subsidiárnom poradí sa určuje miestna príslušnosť?","o":["Miesto spáchania → kde obvinený býva, pracuje či sa zdržuje → kde TČ vyšiel najavo","Bydlisko obvineného → miesto spáchania → miesto, kde TČ vyšiel najavo","Miesto, kde TČ vyšiel najavo → miesto spáchania → bydlisko obvineného","Podľa voľby prokurátora medzi miestom spáchania a bydliskom obvineného"],"e":"Forum delicti commissi → forum loci → forum scientiae. Ďalšie kritérium sa použije, len ak predchádzajúce nemožno určiť."},
+{"t":4,"d":3,"q":"V spoločnom konaní patrí jeden čin ŠTS a druhý okresnému súdu v sídle KS. Kto koná?","o":["Špecializovaný trestný súd – má vždy prednosť","Okresný súd v sídle krajského súdu","Súd určený najbližším spoločne nadriadeným súdom","Každý súd koná o svojom čine samostatne"],"e":"Pri spoločnom konaní má ŠTS vždy prednosť; senát má prednosť pred samosudcom a okresný súd v sídle KS pred bežným okresným súdom."},
+{"t":4,"d":2,"q":"Čo platí o odňatí a prikázaní veci (delegácii)?","o":["Prelamuje miestnu príslušnosť; rozhoduje najbližší spoločne nadriadený súd","Prelamuje vecnú príslušnosť; rozhoduje vždy Najvyšší súd SR","Vec možno prikázať aj súdu iného stupňa, ak je to hospodárnejšie","Rozhoduje minister spravodlivosti na návrh predsedu súdu"],"e":"Delegácia sa týka len miestnej príslušnosti – súd toho istého druhu a stupňa, z dôležitého dôvodu (napr. väčšina svedkov v inom obvode)."},
+{"t":4,"d":3,"q":"Ktorý súd vydáva v prípravnom konaní príkaz na odpočúvanie (§ 115)?","o":["Sudca pre PK okresného súdu v sídle krajského súdu","Vždy Špecializovaný trestný súd bez ohľadu na trestný čin","Okresný súd, v ktorého obvode bol trestný čin spáchaný","Krajský súd ako súd druhého stupňa"],"e":"Príkazy podľa § 113 ods. 4, § 114, § 115 a § 117 vydáva v PK okresný súd v sídle KS (sudca pre PK)."},
+{"t":4,"d":1,"q":"Čo je prečin podľa Trestného zákona?","o":["Nedbanlivostný TČ alebo úmyselný TČ s hornou hranicou do 5 rokov","Úmyselný TČ s hornou hranicou trestnej sadzby nad 5 rokov","Každý TČ, za ktorý zákon ustanovuje dolnú hranicu do 2 rokov","Len nedbanlivostný TČ bez ohľadu na trestnú sadzbu"],"e":"Zločin = úmyselný s hornou hranicou nad 5 rokov; obzvlášť závažný zločin = dolná hranica aspoň 10 rokov."},
+{"t":4,"d":1,"q":"Jeden páchateľ spáchal viac trestných činov. O akú súvislosť ide?","o":["Subjektívnu","Objektívnu","Kombinovanú","Funkčnú"],"e":"Subjektívna = jeden páchateľ, viac TČ (viacčinný súbeh). Objektívna = viac osôb na jednom čine (spolupáchatelia, účastníci)."},
+{"t":4,"d":2,"q":"Ktorý dôvod uvádza prezentácia ako typický pre vylúčenie veci zo spoločného konania?","o":["Ochota obvineného uzavrieť dohodu o vine a treste","Rôzne miesta spáchania jednotlivých skutkov","Nesúhlas poškodeného so spoločným prejednaním","Príslušnosť ŠTS pri jednom zo spojených činov"],"e":"Vylučuje sa pre rýchlosť alebo iné dôležité dôvody – typicky keď jeden obvinený chce dohodu o vine a treste. Rýchlosť má prednosť pred spoločným konaním."},
+{"t":4,"d":3,"q":"Ktorý trestný čin patrí do vecnej príslušnosti ŠTS?","o":["Prijímanie úplatku","Krádež so škodou 3 000 €","Ublíženie na zdraví z nedbanlivosti","Výtržníctvo"],"e":"ŠTS koná o korupcii (§ 328 – 336), úkladnej vražde, zločineckej skupine, terorizme, extrémizme a i. Majetkové TČ len pri škode aspoň 25 000-násobku malej škody."},
+{"t":5,"d":1,"q":"Kto sú orgány činné v trestnom konaní?","o":["Prokurátor a policajt","Prokurátor, policajt a súd","Policajt a sudca pre prípravné konanie","Prokurátor a vyšší súdny úradník"],"e":"OČTK = prokurátor a policajt (pri veciach EÚ aj orgány Európskej prokuratúry). Súd nie je OČTK."},
+{"t":5,"d":2,"q":"Ako sa mení postavenie prokurátora medzi prípravným konaním a konaním pred súdom?","o":["V PK vykonáva dozor nad zákonnosťou, pred súdom je stranou s dôkazným bremenom","V PK je stranou sporu, pred súdom vykonáva dozor nad zákonnosťou","V oboch štádiách rozhoduje o vine, súd len potvrdzuje jeho záver","Pred súdom už nevystupuje, obžalobu zastupuje policajt"],"e":"V predsúdnom konaní je prokurátor „pánom“ PK (dozor), pred súdom zastupuje obžalobu ako strana a nesie dôkazné bremeno."},
+{"t":5,"d":3,"q":"Ktorý úkon v prípravnom konaní môže urobiť IBA prokurátor?","o":["Uzavrieť dohodu o vine a treste","Vypočuť svedka mimo hlavného pojednávania","Začať trestné stíhanie uznesením","Vykonať obhliadku miesta činu"],"e":"Iba prokurátor podáva obžalobu, uzatvára dohodu, zastavuje (aj podmienečne) TS, schvaľuje zmier, navrhuje väzbu. Výsluch, začatie TS či obhliadku robí aj policajt."},
+{"t":5,"d":3,"q":"Policajt chce odňať vec podľa § 90. Čo potrebuje?","o":["Predchádzajúci súhlas prokurátora (výnimka pri neodkladnosti)","Príkaz sudcu pre prípravné konanie vydaný na návrh prokurátora","Nič – odňatie veci je jeho samostatné oprávnenie bez súhlasu","Dodatočný súhlas súdu do 24 hodín od odňatia"],"e":"Príkaz na odňatie vydáva v PK prokurátor alebo policajt – policajt s predchádzajúcim súhlasom prokurátora, výnimka pri neodkladnosti."},
+{"t":5,"d":2,"q":"Kto v prípravnom konaní vyžaduje súhlas NR SR na vzatie poslanca do väzby?","o":["Prokurátor","Policajt","Sudca pre prípravné konanie","Predseda NR SR z vlastnej iniciatívy"],"e":"Vyžiadanie súhlasu NR SR, Súdnej rady, ÚS alebo EP na väzbu je úkon, ktorý môže urobiť iba prokurátor."},
+{"t":5,"d":1,"q":"Čo vyšetruje vyšetrovateľ PZ na Úrade inšpekčnej služby?","o":["Trestné činy príslušníkov ozbrojených zborov","Colné a daňové trestné činy pri dovoze tovaru","Trestné činy osôb vo výkone väzby a trestu","Trestné činy spáchané na palube námornej lode"],"e":"Colné a daňové TČ – vyšetrovateľ finančnej správy; osoby vo výkone väzby/trestu – príslušník ZVJS; námorná loď – veliteľ lode."},
+{"t":5,"d":3,"q":"Obvinený odmietol vypovedať. Ako s tým môžu OČTK naložiť?","o":["Nijako – odopretie výpovede nemožno použiť ako dôkaz proti nemu","Môžu ho použiť ako nepriamy dôkaz, ak zapadá do ostatných dôkazov","Súd ho môže hodnotiť ako priťažujúcu okolnosť pri treste","Je samostatným dôvodom kolúznej väzby"],"e":"Obvinený nesmie byť nútený k výpovedi ani priznaniu a odopretie výpovede nemožno použiť ako dôkaz proti nemu."},
+{"t":5,"d":1,"q":"Úkon vykonal nepríslušný policajt. Treba ho opakovať?","o":["Nie, ak bol vykonaný podľa zákona","Áno, vždy – nepríslušný policajt nemohol úkon vykonať","Áno, ak o to obhajca požiada do 3 dní","Nie, ale dôkaz z neho je nepoužiteľný"],"e":"Úkony nepríslušného policajta netreba opakovať, ak boli vykonané v súlade so zákonom."},
+{"t":5,"d":3,"q":"V akej lehote môže prokurátor zrušiť nezákonné uznesenie policajta o zastavení, prerušení či postúpení?","o":["Do 30 dní","Do 3 dní","Do 15 dní","Kedykoľvek bez lehoty"],"e":"V rámci dozoru môže prokurátor zrušiť nezákonné alebo neopodstatnené rozhodnutie policajta o zastavení, prerušení alebo postúpení do 30 dní."},
+{"t":5,"d":1,"q":"Ako policajt zadovažuje dôkazy?","o":["V prospech aj v neprospech obvineného","Len usvedčujúce dôkazy, ostatné obstaráva obhajca","Len dôkazy, ktoré navrhne prokurátor","Len v rozsahu priznania obvineného"],"e":"Vyhľadávacia zásada – OČTK objasňujú okolnosti v prospech aj neprospech obvineného, čo najrýchlejšie a v potrebnom rozsahu."},
+{"t":6,"d":1,"q":"Od kedy je osoba obžalovaným?","o":["Od nariadenia HP","Od podania obžaloby na súd","Od vznesenia obvinenia","Od vyhlásenia rozsudku"],"e":"Podozrivý → obvinený (uznesenie o vznesení obvinenia) → obžalovaný (po nariadení HP, § 10 ods. 12) → odsúdený (právoplatný odsudzujúci rozsudok)."},
+{"t":6,"d":2,"q":"Ktorá novela zaviedla do TP podozrivého ako subjekt s právami obvineného?","o":["Zákon č. 40/2024 Z. z.","Zákon č. 54/2019 Z. z.","Zákon č. 274/2017 Z. z.","Zákon č. 236/2017 Z. z."],"e":"Novela 40/2024 zaviedla § 10 ods. 25 a § 33b. 54/2019 je o oznamovateľoch, 274/2017 o obetiach, 236/2017 o EVP."},
+{"t":6,"d":3,"q":"Kedy osoba získa status podozrivého?","o":["Keď je podozrenie objektivizované dôkazmi","Hneď, keď ju niekto označí ako páchateľa v trestnom oznámení","Až vznesením obvinenia, dovtedy je len svedkom","Až keď ju OČTK písomne vyrozumejú o podozrení"],"e":"Samotné označenie v oznámení nestačí – musí byť dosť dôkazov. Pri osobnej/domovej prehliadke či zadržaní vzniká status automaticky."},
+{"t":6,"d":3,"q":"Najneskôr kedy musia OČTK splniť informačnú povinnosť voči podozrivému?","o":["Pred jeho výsluchom","Pri podaní obžaloby","Do 48 hodín od začatia trestného stíhania","Pri skončení vyšetrovania"],"e":"Načasovanie si OČTK plánujú (úkony sú utajené), ale najneskôr pred výsluchom – predvolaním podľa § 33b s poučením alebo vyrozumením."},
+{"t":6,"d":3,"q":"Karol L. (19) je podozrivý zo znásilnenia a žiada obhajcu ex offo. Dostane ho?","o":["Nie – povinná obhajoba podozrivého len pri dieťati či nespôsobilom","Áno, lebo znásilnenie je obzvlášť závažný zločin a obhajoba je povinná","Áno, podozrivý má na ustanoveného obhajcu nárok vždy, ak oň požiada","Nie, podozrivý nemá právo na obhajcu, kým nie je obvinený"],"e":"Podozrivý má právo na obhajcu, ale povinná obhajoba sa u neho viaže len na vek do 18 rokov alebo duševnú nespôsobilosť."},
+{"t":6,"d":3,"q":"Môže podozrivý podať sťažnosť proti uzneseniu o pribratí znalca (§ 142 ods. 3)?","o":["Áno – zákon nevymedzuje okruh oprávnených, preto aj podozrivý","Nie, sťažnosť môže podať len obvinený, nie podozrivý","Nie, proti uzneseniu o pribratí znalca opravný prostriedok nie je prípustný","Áno, ale len prostredníctvom obhajcu, sám podozrivý nie"],"e":"Podozrivý môže podávať opravné prostriedky tam, kde TP neurčuje okruh oprávnených osôb – to je prípad § 142 ods. 3."},
+{"t":6,"d":2,"q":"Aké právo má podozrivý vo vzťahu k úkonom vo vyšetrovaní?","o":["Právo žiadať o prítomnosť, nie automatické právo účasti","Neobmedzené právo zúčastniť sa všetkých vyšetrovacích úkonov","Žiadne – vyšetrovacie úkony sú pred podozrivým vždy utajené","Právo na prítomnosť len na výsluchu svedkov, inak nie"],"e":"Podozrivý môže o prítomnosť žiadať; OČTK vyvažujú obhajobu a potreby vyšetrovania."},
+{"t":6,"d":2,"q":"Aké postavenie má obvinený v trestnom konaní?","o":["Je stranou, dôkazným prostriedkom aj predmetom výkonu","Je len stranou, jeho výpoveď nie je dôkazom","Je len dôkazným prostriedkom, stranou je jeho obhajca","Je stranou až od nariadenia hlavného pojednávania"],"e":"Obvinený je procesná strana, jeho výpoveď je dôkazný prostriedok a voči nemu sa vykonáva rozhodnutie."},
+{"t":6,"d":3,"q":"Kedy vznikajú práva obvineného podľa NS SR 2 Tdo 5/2012?","o":["Už vydaním uznesenia, aj pred jeho oznámením","Až doručením uznesenia o vznesení obvinenia","Až právoplatnosťou uznesenia o vznesení obvinenia","Až prvým výsluchom v procesnom postavení obvineného"],"e":"Sťažnosť proti uzneseniu nemá odkladný účinok, preto práva vznikajú vydaním. Pri prvom kontakte treba obvineného poučiť."},
+{"t":6,"d":2,"q":"Kedy možno podozrivému obmedziť alebo odmietnuť nazeranie do spisu?","o":["Len pri nebezpečenstve pre vyšetrovanie","Vždy, kým nie je vznesené obvinenie","Nikdy – nazeranie podozrivému odoprieť nemožno","Len so súhlasom sudcu pre prípravné konanie"],"e":"Podozrivý má právo nazerať do spisu; odmietnuť ho možno len pri nebezpečenstve pre vyšetrovanie."},
+{"t":7,"d":2,"q":"Ktorá situácia NIE JE dôvodom povinnej obhajoby podľa § 37?","o":["Obvinený je cudzinec, ktorý neovláda jazyk konania","Obvinený je vo väzbe alebo vo výkone trestu","Konanie sa vedie proti mladistvému","Ide o obzvlášť závažný zločin"],"e":"Neznalosť jazyka zakladá právo na tlmočníka, nie povinnú obhajobu. Väzba, mladistvý a obzvlášť závažný zločin sú dôvody § 37."},
+{"t":7,"d":3,"q":"Odkedy vzniká povinná obhajoba z dôvodu väzby (NS SR 2 Tdo 5/2012)?","o":["Od vykonateľnosti rozhodnutia o väzbe, nepôsobí spätne","Od zadržania podozrivého","Od podania návrhu prokurátora na vzatie do väzby","Spätne od vznesenia obvinenia, ak bol potom vzatý do väzby"],"e":"Dôvod väzby nastáva až vykonateľnosťou rozhodnutia, úkony vykonané predtým tým nespochybňuje."},
+{"t":7,"d":3,"q":"Aké je správne poradie zabezpečenia obhajcu pri povinnej obhajobe?","o":["Zvolí obvinený → zvolí oprávnená osoba → súd určí lehotu → súd ustanoví obhajcu opatrením","Súd hneď ustanoví obhajcu → obvinený si ho potom môže vymeniť za zvoleného","Policajt vyberie obhajcu zo zoznamu SAK → súd ho potvrdí opatrením","Súd určí lehotu → zvolí obvinený → ak nie, zvolí prokurátor"],"e":"Ustanovenie je krajné riešenie, lebo zasahuje do slobodnej voľby obhajcu. Povinná obhajoba teda neznamená automaticky ustanoveného obhajcu."},
+{"t":7,"d":2,"q":"Pri ktorých druhoch obhajoby vystupuje VŽDY ustanovený obhajca?","o":["Pri náhradnej a bezplatnej obhajobe","Pri povinnej obhajobe","Pri každej obhajobe v prípravnom konaní","Pri obhajobe mladistvého"],"e":"Pri povinnej obhajobe nie vždy – obvinený si môže zvoliť. Pri náhradnej (§ 42) a bezplatnej (§ 40 ods. 2) ide vždy o ustanoveného."},
+{"t":7,"d":3,"q":"Čo je potrebné na oslobodenie ustanoveného obhajcu od povinnosti obhajovania (§ 43 ods. 1)?","o":["Žiadosť, závažný dôvod (alebo neplnenie povinností) a rozhodnutie súdu","Jednostranné vypovedanie plnomocenstva obhajcom bez rozhodnutia súdu","Súhlas Slovenskej advokátskej komory na návrh obhajcu","Uplynutie 30 dní od ustanovenia, ak obvinený nespolupracuje"],"e":"Vypovedanie plnomocenstva je spôsob skončenia pri zvolenom obhajcovi. Ustanovený obhajca končí len rozhodnutím súdu."},
+{"t":7,"d":2,"q":"Kto platí odmenu ustanoveného obhajcu?","o":["Štát, ktorý ich môže od odsúdeného vymáhať","Vždy obvinený, bez ohľadu na výsledok konania","Slovenská advokátska komora zo svojho fondu","Poškodený, ak bol obvinený odsúdený"],"e":"Štát trovy nevymáha pri bezplatnej obhajobe a pri oslobodení spod obžaloby."},
+{"t":7,"d":1,"q":"Kto môže byť obhajcom?","o":["Len advokát; so súhlasom obvineného ho môže zastúpiť koncipient","Ktokoľvek s plnou spôsobilosťou na právne úkony","Advokát alebo blízka osoba obvineného","Len advokát, zastúpenie koncipientom je vylúčené vždy"],"e":"Obhajca musí byť zapísaný v zozname SAK. Koncipient môže konať za neho len so súhlasom obvineného."},
+{"t":7,"d":3,"q":"Obvinený odmieta odber krvi. Môžu ho OČTK vykonať proti jeho vôli (NS SR 5 Tdo 71/2014)?","o":["Áno – úkony s pasívnou účasťou musí strpieť, aj s primeraným nátlakom","Nie, porušilo by to zásadu nemo tenetur se ipsum accusare","Len so súhlasom obhajcu a za jeho prítomnosti","Len ak je obvinený vo väzbe a dal na to súhlas sudca"],"e":"Nemo tenetur chráni pred povinnosťou aktívne prispieť k obvineniu. Odber krvi, moču, vlasov či DNA vyžaduje len pasivitu."},
+{"t":7,"d":1,"q":"Ako môže obhajca komunikovať s obvineným vo väzbe?","o":["Bez prítomnosti tretej osoby","Len za prítomnosti príslušníka ZVJS","Len písomne cez súd","Len so súhlasom prokurátora"],"e":"Dôvernosť komunikácie s obhajcom je základom obhajoby – rovnako je zakázané odpočúvať komunikáciu obvineného s obhajcom."},
+{"t":7,"d":3,"q":"Obvinený je pozbavený spôsobilosti na právne úkony a nesúhlasí s krokom obhajcu. Čo platí?","o":["Obhajca môže konať aj proti jeho vôli","Obhajca musí rešpektovať jeho vôľu vždy","Rozhodne o tom prokurátor","Obhajoba v takom prípade zaniká"],"e":"Obhajca koná v mene obvineného a s jeho súhlasom, no pri nespôsobilosti obvineného môže konať aj proti jeho vôli v jeho prospech."},
+{"t":8,"d":2,"q":"Dokedy musí poškodený uplatniť nárok na náhradu škody v adhéznom konaní?","o":["Do skončenia vyšetrovania","Do začatia hlavného pojednávania","Do vyhlásenia rozsudku súdu prvého stupňa","Do 15 dní od vznesenia obvinenia"],"e":"Nárok treba uplatniť do skončenia vyšetrovania a len ak o ňom nebolo rozhodnuté v civilnom konaní."},
+{"t":8,"d":1,"q":"Kto je zúčastnená osoba?","o":["Osoba, ktorej môže byť zhabaná vec alebo majetok","Osoba, ktorá oznámila trestný čin v súvislosti so zamestnaním","Príbuzný obvineného so samostatnými obhajovacími právami","Svedok, ktorý je zároveň poškodeným"],"e":"Zúčastnená osoba (§ 45) je pred súdom stranou a môže sa vyjadriť k návrhu na ochranné opatrenie."},
+{"t":8,"d":3,"q":"Poškodených je viac ako 10 a nedohodli sa na spoločnom zástupcovi. Kto ho v PK ustanoví?","o":["Sudca pre PK na návrh prokurátora (§ 47 ods. 2)","Najvyšší súd SR na návrh generálneho prokurátora","Policajt, ktorý vedie vyšetrovanie","Prokurátor sám, bez návrhu na súd"],"e":"Väčší počet (nad 10) – spoločný zástupca v PK, ak je ohrozený účel a rýchly priebeh. NS SR na návrh GP rozhoduje pri veľkom počte (nad 100)."},
+{"t":8,"d":3,"q":"Poškodených je viac ako 100 a ich účasť závažne ohrozuje účel a priebeh PK. Kto rozhodne o obmedzení ich účasti?","o":["Najvyšší súd SR na návrh generálneho prokurátora","Sudca pre prípravné konanie na návrh prokurátora","Súd, ale až v konaní pred súdom","Krajský prokurátor v rámci dozoru"],"e":"§ 47 ods. 3 – veľký počet poškodených, len v PK, rozhoduje NS SR na návrh GP."},
+{"t":8,"d":2,"q":"Kto vypláca odškodnenie obetiam násilných trestných činov podľa zákona č. 274/2017 Z. z.?","o":["Ministerstvo spravodlivosti SR","Trestný súd v adhéznom konaní v rámci rozsudku","Sociálna poisťovňa ako dávku pre obete","Páchateľ priamo na základe trestného rozkazu"],"e":"Odškodnenie beží súbežne s adhéznym konaním, ale mimo TK. MS SR vstúpi do práv poškodeného a uplatní regres."},
+{"t":8,"d":3,"q":"Obeť ťažkej ujmy na zdraví pri dopravnej nehode (nedbanlivostný TČ) žiada odškodnenie od MS SR. Má nárok?","o":["Nie – odškodnenie sa týka len úmyselných násilných trestných činov","Áno, každá obeť ujmy na zdraví má nárok bez ohľadu na zavinenie","Áno, ak svoj nárok uplatnila v trestnom konaní","Áno, ale len do výšky 25-násobku minimálnej mzdy"],"e":"Jednou z podmienok zákona 274/2017 je úmyselný násilný TČ. Nedbanlivostné činy sú vylúčené."},
+{"t":8,"d":3,"q":"Aká je maximálna výška odškodnenia pri smrti obete podľa zákona č. 274/2017 Z. z.?","o":["25-násobok minimálnej mzdy","50-násobok minimálnej mzdy","Podľa zákona č. 437/2004 Z. z. bez stropu","10-násobok minimálnej mzdy"],"e":"Pri ujme na zdraví sa výška určuje podľa zák. 437/2004 (bolestné a sťaženie spoločenského uplatnenia), pri smrti max. 25-násobok minimálnej mzdy."},
+{"t":8,"d":3,"q":"Obeť podvodu sa neskôr utopí na dovolenke. Aké postavenie má jej syn v trestnom konaní?","o":["Právny nástupca poškodeného (§ 48 ods. 4)","Poškodený v plnom rozsahu, ako keby bol obeťou sám","Žiadne – smrťou poškodeného všetky jeho práva zanikli","Zúčastnená osoba, lebo môže stratiť majetok"],"e":"Smrť nesúvisí s TČ, preto syn nie je priamo poškodený, ale nástupca. Ak by obeť zomrela v dôsledku TČ, príbuzní by boli poškodení priamo."},
+{"t":8,"d":3,"q":"DN bola ohlásená poisťovni PZP až po 15 dňoch. Je zdravotná poisťovňa poškodenou v trestnom konaní?","o":["Nie – kryje to PZP; regres poisťovne je postih","Áno, lebo DN nebola poisťovni PZP ohlásená včas","Áno, ale len v rozsahu 50 % vynaložených nákladov","Nie, zdravotná poisťovňa nemôže byť poškodenou nikdy"],"e":"ZP a SP sú poškodenými len vtedy, ak DN nebola vôbec ohlásená PZP a nikto im nič neuhradil."},
+{"t":8,"d":2,"q":"Za akých podmienok je ustanovený splnomocnenec poškodeného podľa § 47 ods. 6?","o":["Je to advokát a poskytuje zastupovanie bezplatne","Je to ktokoľvek, koho súd určí z blízkych osôb","Je to advokát, ktorého odmenu platí poškodený","Je to spoločný zástupca všetkých poškodených"],"e":"Zvolený splnomocnenec (§ 53) môže byť aj iná osoba; ustanovený podľa § 47 ods. 6 je advokát a poškodený ho neplatí."},
+{"t":9,"d":1,"q":"Aký je úradný čas pre úkony trestného konania?","o":["7.00 – 20.00","8.00 – 16.00","6.00 – 22.00","7.30 – 15.30"],"e":"Mimo úradného času možno konať v odôvodnených prípadoch; neplatí pre neodkladné a neopakovateľné úkony, obhliadky, domové prehliadky a zadržanie."},
+{"t":9,"d":1,"q":"V akej lehote sa spravidla vybavuje dožiadanie?","o":["Do 7 dní","Do 3 dní","Do 15 dní","Do 30 dní"],"e":"Dožiadanie sa používa na úkony mimo obvodu orgánu (ak nejde o videokonferenciu) a vybavuje sa spravidla do 7 dní."},
+{"t":9,"d":3,"q":"Kto smie otvoriť zalepenú zápisnicu o hlasovaní?","o":["Predseda senátu nadriadeného súdu","Predseda senátu, ktorý vo veci rozhodoval","Obhajca so súhlasom predsedu senátu","Prokurátor pri podávaní odvolania"],"e":"Zápisnica o hlasovaní (aj s odlišnou mienkou) je vylúčená z nazerania do spisu a otvára ju len nadriadený súd."},
+{"t":9,"d":2,"q":"Elektronické podanie nebolo autorizované KEP. Čo treba urobiť?","o":["Doplniť ho do 3 pracovných dní","Nič, je platné","Doplniť ho do 8 dní","Podať ho znova poštou do 15 dní"],"e":"Neautorizované podanie treba potvrdiť písomne alebo ústne do zápisnice do troch pracovných dní."},
+{"t":9,"d":3,"q":"Pre ktoré lehoty NEPLATÍ posun na najbližší pracovný deň, ak koniec pripadne na deň pracovného pokoja?","o":["Pre lehoty väzby","Pre lehotu na odvolanie","Pre lehotu na sťažnosť","Pre lehotu na odpor proti trestnému rozkazu"],"e":"Väzobné lehoty sa neposúvajú – osobná sloboda nemôže byť obmedzená dlhšie len pre víkend."},
+{"t":9,"d":3,"q":"V akej lehote treba žiadať o navrátenie lehoty na opravný prostriedok?","o":["Do 3 dní od odpadnutia prekážky","Do 8 dní od odpadnutia prekážky","Do 15 dní od zmeškania","Kedykoľvek pred právoplatnosťou"],"e":"Navrátenie lehoty z dôležitých dôvodov – žiadosť do 3 dní; pri odvolaní ho treba odôvodniť do 8 dní."},
+{"t":9,"d":1,"q":"Aká je maximálna poriadková pokuta pre fyzickú a právnickú osobu?","o":["1 650 € a 16 590 €","1 000 € a 10 000 €","3 300 € a 33 000 €","500 € a 5 000 €"],"e":"Proti uloženiu poriadkovej pokuty je prípustná sťažnosť s odkladným účinkom; osobu treba vopred upozorniť."},
+{"t":9,"d":3,"q":"Policajt v PK odmietol obvinenému nazrieť do spisu zo závažných dôvodov. Čo môže obvinený urobiť?","o":["Žiadať preskúmanie prokurátorom","Podať odvolanie na súd prvého stupňa","Podať dovolanie na Najvyšší súd","Nič – odmietnutie je v PK konečné"],"e":"Ak odmietol prokurátor, preskúma to nadriadený prokurátor. Nazeranie nemožno odoprieť po upozornení na možnosť preštudovať spis."},
+{"t":9,"d":3,"q":"Čo nemožno obvinenému a obhajcovi v PK odoprieť nikdy?","o":["Nazretie do uznesenia o vznesení obvinenia","Nazretie do zápisnice o hlasovaní senátu","Údaje o totožnosti utajeného svedka","Nazretie do celého spisu v ktoromkoľvek štádiu"],"e":"Uznesenie o vznesení obvinenia aj zápisnicu o úkone, na ktorom mal právo byť, odoprieť nemožno. Pri väzbe musí sudca sprístupniť časti spisu, na ktoré prihliada."},
+{"t":9,"d":2,"q":"Ako treba naložiť s anonymným podaním?","o":["Nemusia ho vybaviť bez dôvodného podozrenia","Musia ho vždy vybaviť ako trestné oznámenie","Musia ho odmietnuť bez preskúmania obsahu","Postúpia ho súdu na rozhodnutie"],"e":"Podanie sa posudzuje podľa obsahu; anonymné podanie bez dôvodného podozrenia sa nevybavuje."},
+{"t":10,"d":2,"q":"Aký opravný prostriedok je prípustný proti príkazu (§ 181)?","o":["Žiadny","Sťažnosť","Odvolanie","Odpor"],"e":"Príkaz sa vydáva len tam, kde to TP predpokladá (väzba, zatknutie, prehliadka, odňatie veci...) a opravný prostriedok proti nemu nie je prípustný."},
+{"t":10,"d":1,"q":"Ktorou formou rozhoduje súd meritórne o vine a treste alebo oslobodení?","o":["Rozsudkom","Uznesením","Príkazom","Opatrením"],"e":"Rozsudok sa vyhlasuje verejne v mene SR. Trestný rozkaz je osobitná forma bez HP, uznesenie rieši najmä procesné otázky."},
+{"t":10,"d":2,"q":"Čo nastane po včasnom podaní odporu proti trestnému rozkazu?","o":["Trestný rozkaz sa ruší a nariadi sa hlavné pojednávanie","Vec postúpi samosudca odvolaciemu súdu","Trestný rozkaz sa stane právoplatným so zmierneným trestom","Prokurátor musí podať novú obžalobu do 8 dní"],"e":"Odpor nie je odvolanie – nepresúva vec na vyšší súd, ale ruší trestný rozkaz a vec sa prejedná na HP."},
+{"t":10,"d":2,"q":"V akej lehote možno podať odpor proti trestnému rozkazu?","o":["Do 8 dní od doručenia","Do 3 dní od oznámenia","Do 15 dní od doručenia","Do 30 dní"],"e":"Doplnené z TP (§ 355). Sťažnosť = 3 dni, odvolanie = 15 dní."},
+{"t":10,"d":2,"q":"Ktorá dvojica lehôt je správna?","o":["Sťažnosť do 3 dní od oznámenia, odvolanie do 15 dní od doručenia rozsudku","Sťažnosť do 8 dní od oznámenia, odvolanie do 15 dní od doručenia","Sťažnosť do 3 dní od oznámenia, odvolanie do 8 dní od doručenia","Sťažnosť do 15 dní od oznámenia, odvolanie do 30 dní od doručenia"],"e":"Doplnené z TP: § 187 (sťažnosť) a § 309 (odvolanie)."},
+{"t":10,"d":3,"q":"Ktoré tvrdenie o právoplatnosti a vykonateľnosti je správne?","o":["Nemusia nastať súčasne","Vždy nastávajú súčasne, lebo vykonateľnosť z právoplatnosti vyplýva","Vykonateľnosť nastáva vždy až po právoplatnosti rozhodnutia","Právoplatnosť nastáva až po výkone rozhodnutia"],"e":"Právoplatnosť = rozhodnutie už nemožno napadnúť riadnym OP. Vykonateľnosť = možno ho realizovať. Tieto okamihy sa môžu líšiť."},
+{"t":10,"d":1,"q":"Ktorý opravný prostriedok je mimoriadny?","o":["Dovolanie","Odpor","Sťažnosť","Odvolanie"],"e":"Mimoriadne: dovolanie, obnova konania, zrušenie právoplatných rozhodnutí v PK. Riadne: odvolanie, sťažnosť, odpor."},
+{"t":10,"d":1,"q":"Ktorou formou sa rozhoduje o predvolaní či ustanovení obhajcu?","o":["Opatrením","Uznesením","Príkazom","Rozsudkom"],"e":"Opatrenie je potrebné odlišovať od rozhodnutia; opravný prostriedok proti nemu spravidla nie je."},
+{"t":10,"d":3,"q":"Kto v prípravnom konaní rozhoduje o podmienečnom zastavení TS a schválení zmieru?","o":["Prokurátor","Policajt","Sudca pre prípravné konanie","Súd na hlavnom pojednávaní"],"e":"Tzv. odklony (zastavenie, podmienečné zastavenie, zmier, postúpenie) patria v PK prokurátorovi a súvisia so zásadou oportunity."},
+{"t":10,"d":2,"q":"Ako sa podľa predmetu označujú rozhodnutia o väzbe, odňatí veci či zaistení údajov?","o":["Zaisťovacie","Meritórne","Procesné","Opravné"],"e":"Podľa predmetu: meritórne (vina, skončenie stíhania), procesné a zaisťovacie (osobná sloboda, veci, údaje)."},
+{"t":11,"d":1,"q":"Môže byť obvinený predvedený bez predchádzajúceho predvolania?","o":["Áno (§ 120 ods. 1, 2)","Nie, predvolanie musí byť vždy","Len so súhlasom sudcu","Len ak je vo väzbe"],"e":"Bežne sa predvádza osoba, ktorá sa bez ospravedlnenia nedostaví na predvolanie. Obvineného TP umožňuje predviesť aj bez neho."},
+{"t":11,"d":2,"q":"Akou formou sa rozhoduje o predvolaní a predvedení?","o":["Opatrením, opravný prostriedok nie je prípustný","Uznesením, proti ktorému je prípustná sťažnosť","Príkazom, proti ktorému je prípustná sťažnosť","Rozsudkom samosudcu"],"e":"Predvolanie aj predvedenie nariaďuje OČTK alebo súd opatrením; predvedenie vykonáva PZ."},
+{"t":11,"d":3,"q":"Svedok sa bez ospravedlnenia nedostavil pred súd. Ako dlho môže trvať jeho zabezpečenie (§ 88)?","o":["Max. 72 hodín (24 + 48)","Max. 48 hodín vrátane predvedenia","Max. 24 hodín, potom ho treba prepustiť","Kým svedok nevypovie, bez časového limitu"],"e":"Zabezpečenie svedka nariaďuje súd uznesením a je proti nemu sťažnosť. Ide len o konanie pred súdom."},
+{"t":11,"d":3,"q":"Aká je maximálna doba v CPZ pri zadržaní z dôvodu väzby, ak ide o obzvlášť závažný zločin?","o":["120 hodín (48 + 72)","96 hodín (48 + 48)","72 hodín","48 hodín"],"e":"48 h má prokurátor na návrh na väzbu, sudca potom 48 h, pri obzvlášť závažných zločinoch 72 h."},
+{"t":11,"d":3,"q":"Kedy prichádza do úvahy super rýchle konanie (SRK)?","o":["Pri osobe zadržanej pri páchaní prečinu s hornou hranicou do 5 rokov","Pri každom zadržaní, ak s tým obvinený súhlasí","Pri zločinoch, ak sa obvinený prizná a odškodní poškodeného","Pri osobe zatknutej na základe príkazu na zatknutie"],"e":"Variant B § 85 – zadržaný pri páchaní prečinu do 5 rokov. Variant A je zadržanie pre dôvod väzby."},
+{"t":11,"d":3,"q":"Ako rozhodne sudca pre PK v super rýchlom konaní a v akej lehote?","o":["Trestným rozkazom (§ 348) do 48 h od podania obžaloby","Rozsudkom na hlavnom pojednávaní do 72 h od zadržania","Uznesením o väzbe do 48 h od prevzatia","Trestným rozkazom do 24 h od zadržania"],"e":"Prokurátor podá do 48 h od zadržania obžalobu (§ 204), sudca rozhodne trestným rozkazom do 48 h od obžaloby."},
+{"t":11,"d":2,"q":"Čo je prvým krokom po zadržaní podozrivého?","o":["Oznámenie prokurátorovi","Výsluch obvineného","Návrh na väzbu","Vznesenie obvinenia"],"e":"Postup: zadržanie → oznámenie prokurátorovi → zápisnica → výsluch podozrivého → (vznesenie obvinenia) → výsluch obvineného."},
+{"t":11,"d":3,"q":"V SRK prokurátor podal obžalobu. Môže byť osoba ďalej držaná v CPZ?","o":["Nie, podľa ÚS SR už nie","Áno, do 48 h od podania obžaloby","Áno, až do vydania trestného rozkazu","Áno, ak je zároveň daný dôvod väzby"],"e":"Celkovo max. 48 h v CPZ; po podaní obžaloby už osoba v CPZ byť nemôže."},
+{"t":11,"d":2,"q":"Aký účinok má odvolanie proti rozhodnutiu o zaistení podľa § 19 zákona o PZ?","o":["Nemá odkladný účinok","Má odkladný účinok","Odvolanie nie je prípustné","Rozhoduje o ňom sudca pre PK"],"e":"Zaistenie podľa zák. o PZ sa riadi správnym poriadkom; odvolanie je bez odkladného účinku."},
+{"t":11,"d":1,"q":"Ktorý prostriedok zaistenia osôb je najintenzívnejším zásahom do osobnej slobody pred odsúdením?","o":["Väzba","Zadržanie","Predvedenie","Zabezpečenie svedka"],"e":"Pri väzbe obvinený ešte nie je odsúdený, preto TP prísne upravuje jej dôvody, lehoty a možnosti nahradenia."},
+{"t":12,"d":2,"q":"Kto vydáva v prípravnom konaní príkaz na zatknutie?","o":["Sudca pre PK na návrh prokurátora","Prokurátor na návrh policajta","Policajt so súhlasom prokurátora","Predseda krajského súdu"],"e":"Pred súdom ho vydáva predseda senátu. Predpokladom je dôvod väzby a nemožnosť zabezpečiť obvineného miernejšie."},
+{"t":12,"d":1,"q":"Do kedy treba zatknutého obvineného dodať súdu?","o":["Najneskôr do 24 hodín","Do 48 hodín od zatknutia","Do 72 hodín od zatknutia","Do 7 dní od zatknutia"],"e":"Ak ho nedodajú do 24 h, musia ho prepustiť."},
+{"t":12,"d":3,"q":"V akej lehote musí sudca rozhodnúť o väzbe zatknutého?","o":["Do 48 h od prevzatia, pri obzvlášť závažných zločinoch do 72 h","Do 24 h od zatknutia, inak ho musí prepustiť","Do 96 h od zatknutia, pri závažných zločinoch do 120 h","Do 7 dní od dodania súdu"],"e":"Lehoty 48/72 h sú rovnaké ako pri rozhodovaní o väzbe zadržaného; pred rozhodnutím ho sudca vypočuje."},
+{"t":12,"d":3,"q":"Kedy sa európsky zatýkací rozkaz NEVYDÁ?","o":["Ak by ujma bola neprimeraná významu veci","Ak osoba nemá slovenské štátne občianstvo","Ak voči osobe ešte nebolo vznesené obvinenie","Ak s vydaním nesúhlasí štát pobytu osoby"],"e":"Zásada proporcionality – EZR je závažný zásah a musí byť primeraný."},
+{"t":12,"d":2,"q":"Čo je predpokladom vydania európskeho zatýkacieho rozkazu?","o":["Už vydaný príkaz na zatknutie, MZR alebo nepodmienečný trest","Podanie obžaloby na príslušný súd v SR","Súhlas Ministerstva spravodlivosti SR","Žiadosť štátu, v ktorom sa osoba zdržiava"],"e":"EZR nadväzuje na domáce rozhodnutie (zák. č. 154/2010 Z. z.)."},
+{"t":12,"d":1,"q":"Na čo slúži európsky vyšetrovací príkaz?","o":["Na získanie dôkazu v inom členskom štáte","Na výkon peňažných sankcií uložených v inom štáte EÚ","Na odovzdanie osoby do SR na účely trestného stíhania","Na uznanie a výkon cudzieho odsudzujúceho rozsudku"],"e":"Na peňažné sankcie slúži zák. 183/2011, na odovzdanie osôb EZR (zák. 154/2010)."},
+{"t":12,"d":2,"q":"Ktorým zákonom bola transponovaná smernica 2014/41/EÚ o EVP?","o":["Zákonom č. 236/2017 Z. z.","Zákonom č. 154/2010 Z. z.","Zákonom č. 183/2011 Z. z.","Zákonom č. 274/2017 Z. z."],"e":"154/2010 = EZR, 183/2011 = peňažné sankcie, 274/2017 = obete."},
+{"t":12,"d":3,"q":"Môže o vydanie EVP požiadať aj obvinený?","o":["Áno, v rámci práva na obhajobu","Nie, len prokurátor","Nie, len súd z úradnej povinnosti","Len poškodený"],"e":"EVP môže slúžiť aj na získanie dôkazu v prospech obvineného."},
+{"t":12,"d":3,"q":"Ktorý predpis sa použije na výkon pokuty uloženej v inom štáte EÚ slovenskému páchateľovi?","o":["Zákon č. 183/2011 Z. z.","Zákon č. 236/2017 Z. z. o EVP","Zákon č. 154/2010 Z. z. o EZR","Piata časť TP o EVP"],"e":"EVP slúži na dôkazy, nie na výkon peňažných sankcií."},
+{"t":12,"d":3,"q":"Čím sa líši príkaz na zatknutie od európskeho zatýkacieho rozkazu?","o":["Príkaz na zatknutie sa týka osoby v SR, EZR osoby v inom štáte EÚ","EZR vydáva prokurátor, príkaz na zatknutie vydáva sudca","Príkaz na zatknutie má slabšie účinky ako EZR","EZR nevyžaduje dôvod väzby ani predchádzajúce rozhodnutie"],"e":"MZR a EZR majú rovnaké účinky ako príkaz na zatknutie, líšia sa miestom, kde sa osoba nachádza. EZR vydáva sudca (v PK sudca pre PK na návrh prokurátora)."},
+{"t":13,"d":1,"q":"Obvinený sa pokúša ovplyvniť svedkov. O aký dôvod väzby ide?","o":["Kolúzny (§ 71 ods. 1 písm. b)","Útekový (písm. a)","Preventívny (písm. c)","O žiadny, ide len o poriadkovú pokutu"],"e":"Kolúzna väzba – pôsobenie na spoluobvinených či svedkov a marenie dôkazov."},
+{"t":13,"d":1,"q":"Čo je dôvodom preventívnej väzby?","o":["Obava, že bude páchať trestnú činnosť (pokračovať, dokonať, spáchať hrozený TČ)","Obava, že ujde alebo sa bude skrývať","Obava, že bude pôsobiť na svedkov a mariť dôkazy","Samotná závažnosť trestného činu a výška hroziaceho trestu"],"e":"Písm. c). Samotná závažnosť činu nie je dôvodom väzby."},
+{"t":13,"d":3,"q":"Ako dlho môže trvať väzba pri prečine v prípravnom konaní a celkovo?","o":["V PK 7 mesiacov bez možnosti predĺženia, celkovo 12 mesiacov","V PK 12 mesiacov, celkovo 19 mesiacov","V PK 7 mesiacov s možnosťou predĺženia, celkovo 36 mesiacov","V PK 19 mesiacov, celkovo 36 mesiacov"],"e":"Pri prečine je v PK len základná lehota 7 mesiacov; obžaloba sa musí podať najneskôr 20 pracovných dní pred jej skončením."},
+{"t":13,"d":3,"q":"Aké sú maximálne lehoty väzby pri zločine?","o":["Celkom 36 mesiacov, z toho v PK 19","Celkom 48 mesiacov, z toho v PK 25","Celkom 12 mesiacov, z toho v PK 7","Celkom 36 mesiacov, z toho v PK 25"],"e":"Prečin 12/7, zločin 36/19, obzvlášť závažný zločin 48/25."},
+{"t":13,"d":3,"q":"Aké sú maximálne lehoty väzby pri obzvlášť závažnom zločine?","o":["Celkom 48 mesiacov, z toho v PK 25","Celkom 36 mesiacov, z toho v PK 19","Celkom 60 mesiacov, z toho v PK 30","Celkom 48 mesiacov, z toho v PK 19"],"e":"Prečin 12/7, zločin 36/19, obzvlášť závažný zločin 48/25."},
+{"t":13,"d":3,"q":"Najneskôr kedy musí byť pri väzbe pre prečin podaná obžaloba?","o":["20 pracovných dní pred skončením väzby","30 dní pred skončením väzby","10 pracovných dní pred skončením väzby","Do 7 mesiacov od zadržania bez ďalšej podmienky"],"e":"Súd musí mať čas obžalobu preskúmať v rámci väzobnej lehoty."},
+{"t":13,"d":3,"q":"Musí obvinený už urobiť konkrétny krok k úteku, aby bola daná útěková väzba (I. ÚS 162/2016)?","o":["Nie – riziko sa len prognózuje","Áno, inak by útěková väzba nebola dôvodná","Áno, musí byť zadržaný na úteku alebo pri príprave naň","Nie, stačí výška hroziaceho trestu sama osebe"],"e":"Ak by sa čakalo na skutočný útek, väzba by stratila preventívny charakter. Posudzujú sa viaceré okolnosti (I. ÚS 348/2016)."},
+{"t":13,"d":2,"q":"Čo podľa I. ÚS 626/2016 platí o rozhodnutí o väzbe?","o":["Nie je rozhodnutím o vine","Prejudikuje vinu obvineného","Vyžaduje istotu, že obvinený čin spáchal","Je rozhodnutím o treste"],"e":"Súd skúma, či skutok má znaky TČ, či je dôvodné podozrenie voči obvinenému a či existuje dôvod väzby – nie vinu."},
+{"t":13,"d":1,"q":"Čím možno väzbu nahradiť?","o":["Zárukou, sľubom alebo peňažnou zárukou","Domácim väzením bez rozhodnutia súdu","Uložením poriadkovej pokuty","Zaistením majetku obvineného"],"e":"Nahradenie väzby je miernejší prostriedok, ak je možné dosiahnuť účel väzby inak."},
+{"t":13,"d":2,"q":"Obvinený v PK žiada o prepustenie z väzby a prokurátor nevyhovie. Čo nasleduje?","o":["Prokurátor žiadosť bezodkladne predloží súdu","Žiadosť sa zamietne bez ďalšieho","Rozhodne o nej nadriadený prokurátor","Obvinený musí podať sťažnosť na ÚS"],"e":"Obvinený môže o prepustenie žiadať kedykoľvek; o väzbe rozhoduje súd."},
+{"t":14,"d":1,"q":"Ktoré tri kategórie vecí dôležitých pre TK rozlišuje § 89?","o":["Nástroj, výnos a dôkaz","Hnuteľné, nehnuteľné a peňažné prostriedky","Vec, majetok a kryptoaktíva","Dôkaz, listina a stopa"],"e":"Nástroje a výnosy → § 95 – 96g; dôkazy → § 89a, § 90, § 91. Zaistenie na dokazovanie má prednosť."},
+{"t":14,"d":3,"q":"Osoba odmietne na výzvu vydať nôž. Ako postupovať?","o":["Vydanie nemožno vynútiť (nemo tenetur); vydá sa príkaz na odňatie (§ 90)","Uložiť poriadkovú pokutu a výzvu opakovať, kým vec nevydá","Odmietnutie vydať vec je samo osebe dôkazom viny","Treba vydať príkaz na domovú prehliadku, iný postup nie je"],"e":"Pri vydaní (§ 89a) platí NTSIA, pri odňatí (§ 90) nie. Pri podozrivom prichádza do úvahy aj osobná prehliadka bez príkazu."},
+{"t":14,"d":3,"q":"Čo môžu OČTK od obvineného získať aj násilím?","o":["Vzorku DNA alebo krvi","Heslo k mobilu","Odomknutie mobilu biometriou","Vydanie listiny, o ktorej vie len on"],"e":"Jalloh v. Nemecko: dôkazy existujúce nezávisle od vôle (DNA, krv) – NTSIA neplatí. Heslo a biometria vyžadujú aktivitu – nemožno."},
+{"t":14,"d":3,"q":"Kedy možno podľa prednášky vykonať domovú prehliadku bez príkazu?","o":["Nikdy","Ak vec neznesie odklad","Ak bola osoba pristihnutá pri TČ","S dodatočným súhlasom do 24 h"],"e":"Bez príkazu môže byť osobná prehliadka (§ 102 ods. 4) a prehliadka iných priestorov a pozemkov (§ 101 ods. 2), domová nie."},
+{"t":14,"d":3,"q":"Prehliadka iných priestorov bola vykonaná bez príkazu. Čo musí nasledovať?","o":["Dodatočný súhlas do 24 h","Nič, ak vec neznesie odklad","Schválenie súdom do 7 dní","Opakovanie prehliadky už s príkazom"],"e":"Bez dodatočného súhlasu je výsledok prehliadky nepoužiteľný ako dôkaz."},
+{"t":14,"d":1,"q":"Kto vykonáva osobnú prehliadku?","o":["Osoba rovnakého pohlavia","Vždy prokurátor","Ktorýkoľvek policajt","Lekár"],"e":"Okrem toho platí predchádzajúca výzva na vydanie veci a zápisnica s nezúčastnenou osobou."},
+{"t":14,"d":3,"q":"Čo vyplýva z nálezu III. ÚS 455/2022 o príkaze na prehliadku?","o":["Hľadané veci musia byť v príkaze konkrétne vymedzené","Príkaz na prehliadku nemusí byť odôvodnený, stačí výrok","Príkaz možno vydať aj ústne, ak vec neznesie odklad","Hľadať možno akékoľvek veci súvisiace s trestnou činnosťou osoby"],"e":"Všeobecný príkaz = fishing expedition. Podľa III. ÚS 172/2010 musí byť príkaz aj odôvodnený."},
+{"t":14,"d":3,"q":"OČTK chcú prečítať správy podozrivého na WhatsAppe, ktoré nie sú uložené v mobile, ale na serveroch. Čo potrebujú?","o":["Povolenie podľa § 116 ods. 6","Stačí odňatie mobilu podľa § 90","Zaistenie údajov podľa § 91","Príkaz na odpočúvanie podľa § 115"],"e":"§ 89a + § 90 = správy uložené v mobile; § 91 = údaje od providera; § 116 ods. 6 = vstup do WhatsAppu či e-mailu. Bez neho je dôkaz nepoužiteľný."},
+{"t":14,"d":3,"q":"Čím sa líši zaistenie majetku od konfiškácie?","o":["Zaistenie (TP) majetok predbežne zmrazí, konfiškácia (TZ) ho definitívne odníme","Zaistenie je definitívne, konfiškácia je len predbežné opatrenie","Obe upravuje Trestný poriadok a oba majú definitívny účinok","Zaistenie vykonáva Úrad pre správu zaisteného majetku z vlastnej iniciatívy"],"e":"Pri zaistení ostáva vlastníkom obvinený. Konfiškácie = trest prepadnutia majetku či veci a ochranné opatrenie zhabania podľa TZ."},
+{"t":14,"d":2,"q":"Ako dlho môže trvať zaistenie veci podľa § 21 zákona o PZ?","o":["Max. 90 dní","Max. 30 dní","Max. 6 mesiacov","Do skončenia trestného stíhania"],"e":"Ide o samostatné policajné oprávnenie (iný režim než zaistenie podľa TP)."},
+{"t":15,"d":2,"q":"Na aký čas sa vydáva príkaz na odpočúvanie a ako sa predlžuje?","o":["Max. 6 mesiacov, predĺženie vždy o 2 mesiace, aj opakovane","Max. 12 mesiacov, predĺženie vždy o 6 mesiacov","Max. 2 mesiace, predĺženie vždy o 6 mesiacov, aj opakovane","Max. 6 mesiacov bez možnosti predĺženia"],"e":"Rovnako pri obrazových a zvukových záznamoch (§ 114) a pri agentovi."},
+{"t":15,"d":3,"q":"Prokurátor vydal pre neodkladnosť príkaz na odpočúvanie. Čo musí nasledovať?","o":["Potvrdenie sudcom do 24 h, inak príkaz stráca platnosť","Potvrdenie sudcom do 72 h, inak príkaz stráca platnosť","Schválenie nadriadeným prokurátorom do 48 h","Nič – príkaz prokurátora postačuje na celé obdobie"],"e":"Pri agentovi je lehota na potvrdenie 72 h, pri odpočúvaní a záznamoch 24 h."},
+{"t":15,"d":3,"q":"V akej lehote musí sudca potvrdiť príkaz prokurátora na použitie agenta bez vstupu do obydlia?","o":["Do 72 h","Do 24 h","Do 48 h","Do 7 dní"],"e":"Odpočúvanie a záznamy – 24 h, agent – 72 h."},
+{"t":15,"d":2,"q":"Ktoré ustanovenie upravuje získanie údajov o tom, kto s kým, kedy a ako dlho telefonoval (metadáta)?","o":["§ 115a","§ 115","§ 114","§ 116a"],"e":"§ 115 = obsah komunikácie, § 114 = obrazové a zvukové záznamy, § 116a = počítačový údaj od poskytovateľa služieb."},
+{"t":15,"d":3,"q":"Kto vydáva príkaz na sledovanie v PK, ak má trvať dlhšie ako 12 mesiacov?","o":["Sudca pre prípravné konanie","Prokurátor","Generálny prokurátor","Policajt so súhlasom prokurátora"],"e":"Bežne vydáva príkaz na sledovanie v PK prokurátor (6 + 6 mesiacov). Nad 12 mesiacov a v neverejných priestoroch alebo s ITP rozhoduje sudca."},
+{"t":15,"d":3,"q":"Môže agent iniciatívne navádzať na spáchanie trestného činu?","o":["Nie, s výnimkou pri korupcii","Áno, ak to vopred schváli sudca pre prípravné konanie","Áno, pri všetkých zločinoch, ak je to nevyhnutné","Nie, a výnimky z tohto zákazu neexistujú"],"e":"Agent musí konať úmerne. Jeho totožnosť je utajená aj po skončení použitia."},
+{"t":15,"d":3,"q":"Za akých podmienok možno vyhotovovať obrazové a zvukové záznamy so vstupom do obydlia?","o":["Pri vymedzených závažných TČ a s predchádzajúcim súhlasom sudcu","Pri každom úmyselnom TČ s hornou hranicou nad 3 roky","Na príkaz prokurátora, ak vec neznesie odklad","So súhlasom policajného prezidenta"],"e":"Bez vstupu do obydlia stačí úmyselný TČ nad 3 roky; so vstupom sú podmienky prísnejšie a súhlas sudcu musí byť vopred."},
+{"t":15,"d":1,"q":"Ktorá komunikácia nesmie byť odpočúvaná?","o":["Komunikácia obvineného s obhajcom","Komunikácia obvineného s rodinou","Komunikácia svedka s políciou","Komunikácia s cudzincom"],"e":"Zákaz platí pri všetkých ITP a sledovaní – chráni právo na obhajobu."},
+{"t":15,"d":3,"q":"Akú podmienku má porovnávanie údajov v informačných systémoch (§ 118)?","o":["Musí byť nevyhnutné – „užitočné“ nestačí","Stačí, že je užitočné pre vyšetrovanie","Je prípustné pri každom priestupku aj TČ","Nevyžaduje príkaz, rozhoduje policajt"],"e":"Úmyselný TČ s hornou hranicou nad 3 roky alebo korupcia, písomný príkaz, a údaje, ktoré nemožno oddeliť, nemožno použiť ako dôkaz."},
+{"t":15,"d":2,"q":"Kto v prípravnom konaní vydáva príkaz na sledovanie osôb a vecí vo verejných priestoroch bez ITP?","o":["Prokurátor na písomnú žiadosť policajta","Sudca pre prípravné konanie","Policajt samostatne","Okresný súd v sídle krajského súdu vždy"],"e":"Sudca pre PK sa vyžaduje v neverejných priestoroch, pri použití ITP alebo nad 12 mesiacov."},
+{"t":16,"d":2,"q":"Svedok → výsluch svedka → poznatok o priebehu skutku. Čo je v tejto schéme dôkazný prostriedok?","o":["Výsluch svedka","Svedok","Poznatok o priebehu skutku","Zápisnica o výsluchu ako vec"],"e":"Prameň = osoba/vec (svedok), dôkazný prostriedok = procesný postup (výsluch), dôkaz = získaný poznatok."},
+{"t":16,"d":1,"q":"Aký je výpočet dôkazných prostriedkov v § 119 ods. 3?","o":["Demonštratívny („najmä“)","Taxatívny","Taxatívny pre PK, demonštratívny pred súdom","Upravuje ho len Ústava"],"e":"Dôkazom môže byť všetko, čo môže prispieť k objasneniu veci a bolo získané zákonne."},
+{"t":16,"d":3,"q":"Aký záver možno urobiť z vyšetrovacieho pokusu?","o":["Len o možnosti či nemožnosti určitého priebehu","Že sa skutok stal presne takto, ako to zistil pokus","O vine obvineného, ak pokus potvrdí jeho verziu","O vierohodnosti svedka, ktorý pokus navrhol"],"e":"Vyšetrovací pokus overuje hypotézu za určených podmienok; nepreukazuje skutočný priebeh."},
+{"t":16,"d":3,"q":"Môže súd odsúdiť obžalovaného výlučne na základe nepriamych dôkazov?","o":["Áno, ak tvoria uzavretú reťaz, ktorá nepripúšťa rozumnú alternatívu","Nie, vždy treba aspoň jeden priamy dôkaz, napr. očitého svedka","Áno, ak sa obžalovaný neobhajuje a odoprie výpoveď","Len pri prečinoch, pri zločinoch nie"],"e":"Napr. poloha telefónu + DNA + držba veci. Ak reťaz pripúšťa rozumnú alternatívu, uplatní sa in dubio pro reo."},
+{"t":16,"d":2,"q":"Aký dôkazný štandard sa vyžaduje na vznesenie obvinenia?","o":["Dostatočne odôvodnený záver voči osobe","Odôvodnené podozrenie zo skutku","Vina bez dôvodných pochybností","Priznanie obvineného alebo svedecká výpoveď"],"e":"Štandardy rastú: začatie TS – odôvodnené podozrenie; obvinenie – dostatočne odôvodnený záver; odsúdenie – bez dôvodných pochybností."},
+{"t":16,"d":2,"q":"Aký dôkazný štandard stačí na začatie trestného stíhania?","o":["Odôvodnené podozrenie zo skutku","Dostatočne odôvodnený záver voči konkrétnej osobe","Praktická istota o vine","Vina bez dôvodných pochybností"],"e":"Na začiatku konania ešte nemusí byť známy páchateľ – preto stíhanie „vo veci“."},
+{"t":16,"d":3,"q":"Ktoré tvrdenie o znaleckom posudku je správne?","o":["Súd nie je viazaný, ale odmietnuť ho môže len racionálne","Súd je posudkom viazaný a nemôže sa od neho odchýliť","Znalec môže posúdiť aj právnu kvalifikáciu skutku","Znalec vyjadruje v posudku aj názor na vinu"],"e":"Znalec rieši odborné otázky, nie právne a nie vinu. Pre jednoduchšie odborné otázky stačí odborné vyjadrenie."},
+{"t":16,"d":3,"q":"Čo najviac ohrozuje použiteľnosť rekognície?","o":["Ukázanie podozrivého svedkovi pred rekogníciou","Prítomnosť obhajcu pri rekognícii","Poučenie, že hľadaná osoba v zostave nemusí byť","Počet osôb v zostave väčší ako tri"],"e":"Postup: opis → zostava porovnateľných osôb → poučenie, že hľadaný nemusí byť prítomný → voľba → záznam."},
+{"t":16,"d":1,"q":"Čo hovorí obžalovacia zásada?","o":["Súd rozhoduje len o skutku uvedenom v obžalobe","Obžalobu podáva vždy poškodený","Súd musí prijať právnu kvalifikáciu z obžaloby","Súd vykonáva len dôkazy navrhnuté prokurátorom"],"e":"Súd je viazaný skutkom (preto totožnosť skutku), nie právnou kvalifikáciou."},
+{"t":16,"d":2,"q":"Ako treba hodnotiť priznanie a mlčanie obvineného?","o":["Priznanie treba preveriť ďalšími dôkazmi; mlčanie nie je dôkaz viny","Priznanie je postačujúci dôkaz; mlčanie svedčí o vine","Priznanie nemožno použiť vôbec, lebo môže byť vynútené","Mlčanie obvineného je samostatným dôvodom väzby"],"e":"Voľné hodnotenie dôkazov – žiadny dôkaz nemá vopred stanovenú silu, ani priznanie."}
+];
+
+const DL={1:"Stredná",2:"Pokročilá",3:"Náročná"};
+const LET=["A","B","C","D"];
+Q.forEach((q,i)=>q.id=i);
+const PAIRS=[[1,2],[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16]];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let wrongSet=new Set(store.get("emka-testy-tpp1-wrong",[]));
+let best=store.get("emka-testy-tpp1-best",{});
+let diffOn=new Set([1,2,3]);
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function filt(list){return list.filter(q=>diffOn.has(q.d))}
+
+function renderHome(){
+  const t=$("tests");t.innerHTML="";
+  PAIRS.forEach(([a,b])=>{
+    const key="p"+a;const pool=filt(Q.filter(q=>q.t===a||q.t===b));
+    const el=document.createElement("button");el.className="tile";el.disabled=!pool.length;
+    el.innerHTML=(best[key]!=null?`<span class="best">${best[key]} %</span>`:"")+`<b>T${a} + T${b}</b><span>${TOPICS[a]} · ${TOPICS[b]}<br>${pool.length} otázok</span>`;
+    el.onclick=()=>start(pool,`Test T${a} + T${b}`,key);
+    t.appendChild(el);
+  });
+  const mine=filt(Q.filter(q=>wrongSet.has(q.id)));
+  $("mineCnt").textContent=wrongSet.size?`${mine.length} otázok na zopakovanie`:"Zatiaľ žiadne – super";
+  $("mine").disabled=!mine.length;
+  $("rand").disabled=!filt(Q).length;
+}
+document.querySelectorAll("#diff .chip").forEach(c=>c.onclick=()=>{
+  const d=+c.dataset.d;
+  if(diffOn.has(d)){if(diffOn.size===1)return;diffOn.delete(d);c.classList.remove("on")}else{diffOn.add(d);c.classList.add("on")}
+  renderHome();
+});
+$("rand").onclick=()=>start(shuffle(filt(Q)).slice(0,20),"Náhodný mix",null,true);
+$("mine").onclick=()=>start(filt(Q.filter(q=>wrongSet.has(q.id))),"Moje chybné otázky",null);
+let rArm=0;$("reset").onclick=e=>{e.preventDefault();if(!rArm){rArm=1;$("reset").textContent="Ťukni znova na potvrdenie";setTimeout(()=>{rArm=0;$("reset").textContent="Vymazať uložené chyby"},3000);return}rArm=0;$("reset").textContent="Vymazať uložené chyby";wrongSet.clear();store.set("emka-testy-tpp1-wrong",[]);renderHome()};
+
+let S=null;
+function start(pool,title,key,isRand){
+  if(!pool.length)return;
+  const qs=shuffle(pool).map(q=>({q,order:shuffle([0,1,2,3]),ans:null}));
+  S={qs,i:0,title,key,isRand,orig:pool};
+  show("quiz");renderQ();
+}
+function show(id){["home","quiz","res"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+function renderQ(){
+  const it=S.qs[S.i],q=it.q;
+  $("barI").style.width=(S.i/S.qs.length*100)+"%";
+  $("cnt").textContent=`${S.i+1} / ${S.qs.length}`;
+  const okN=S.qs.filter(x=>x.ans!==null&&x.ans===0).length,done=S.qs.filter(x=>x.ans!==null).length;
+  $("live").textContent=done?`Správne ${okN} z ${done}`:"";
+  $("meta").innerHTML=`<span class="tag">T${q.t} · ${TOPICS[q.t]}</span><span class="tag d${q.d}">${DL[q.d]}</span>`;
+  $("qtext").textContent=q.q;
+  const o=$("opts");o.innerHTML="";$("fb").innerHTML="";$("next").classList.add("hide");
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");b.className="opt";b.dataset.oi=oi;
+    b.innerHTML=`<span class="L">${LET[pos]}</span><span>${esc(q.o[oi])}</span>`;
+    b.onclick=()=>answer(oi);o.appendChild(b);
+  });
+  if(it.ans!==null)paint(it);
+}
+function answer(oi){
+  const it=S.qs[S.i];if(it.ans!==null)return;
+  it.ans=oi;
+  if(oi===0)wrongSet.delete(it.q.id);else wrongSet.add(it.q.id);
+  store.set("emka-testy-tpp1-wrong",[...wrongSet]);
+  paint(it);
+}
+function paint(it){
+  const q=it.q,ok=it.ans===0;
+  document.querySelectorAll("#opts .opt").forEach(b=>{
+    b.disabled=true;const oi=+b.dataset.oi;
+    if(oi===0)b.classList.add("ok");else if(oi===it.ans)b.classList.add("bad");
+  });
+  const cl=LET[it.order.indexOf(0)];
+  $("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b class="h">${ok?"✓ Správne":"✗ Nesprávne – správna odpoveď je "+cl}</b>${esc(q.e)}</div>`;
+  const n=$("next");n.classList.remove("hide");n.textContent=S.i===S.qs.length-1?"Vyhodnotiť →":"Ďalšia →";
+  const okN=S.qs.filter(x=>x.ans===0).length,done=S.qs.filter(x=>x.ans!==null).length;
+  $("live").textContent=`Správne ${okN} z ${done}`;
+}
+$("next").onclick=()=>{if(S.i<S.qs.length-1){S.i++;renderQ()}else finish()};
+let qArm=0;$("quit").onclick=()=>{const done=S.qs.some(x=>x.ans!==null);if(done&&!qArm){qArm=1;$("quit").textContent="Naozaj ukončiť?";setTimeout(()=>{qArm=0;$("quit").textContent="← Späť"},3000);return}qArm=0;$("quit").textContent="← Späť";renderHome();show("home")};
+function finish(){
+  const tot=S.qs.length,ok=S.qs.filter(x=>x.ans===0).length,p=Math.round(ok/tot*100);
+  if(S.key){best[S.key]=Math.max(best[S.key]||0,p);store.set("emka-testy-tpp1-best",best)}
+  $("resTitle").textContent=S.title+" – výsledok";
+  $("pct").textContent=p+" %";
+  $("pts").textContent=`${ok} z ${tot} správne`+(p>=90?" · výborne":p>=70?" · dobre, dotiahni chyby":" · oplatí sa zopakovať");
+  const wr=S.qs.filter(x=>x.ans!==0);
+  $("againWrong").classList.toggle("hide",!wr.length);
+  $("wrongList").innerHTML=wr.length?`<div class="sec">Chybné otázky (${wr.length})</div>`+wr.map(x=>`<div class="wr"><span class="tag">T${x.q.t}</span> <span class="tag d${x.q.d}">${DL[x.q.d]}</span><div class="qq">${esc(x.q.q)}</div><div class="y">Tvoja odpoveď: ${esc(x.q.o[x.ans])}</div><div class="c">Správne: ${esc(x.q.o[0])}</div><div class="ex">${esc(x.q.e)}</div></div>`).join(""):`<div class="card" style="text-align:center">Bez jedinej chyby 👏</div>`;
+  show("res");
+}
+$("againWrong").onclick=()=>start(S.qs.filter(x=>x.ans!==0).map(x=>x.q),S.title+" – chybné",null);
+$("againAll").onclick=()=>{const pool=S.isRand?shuffle(filt(Q)).slice(0,20):S.orig;start(pool,S.title,S.key,S.isRand)};
+$("home2").onclick=()=>{renderHome();show("home")};
+renderHome();
+</script>
+</body>
+</html>
